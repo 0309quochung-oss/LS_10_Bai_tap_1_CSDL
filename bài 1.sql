@@ -1,33 +1,45 @@
+CREATE DATABASE Hospital_Management;
+USE Hospital_Management;
 
+CREATE TABLE Patients (
+    Patient_ID INT PRIMARY KEY AUTO_INCREMENT,
+    Full_Name VARCHAR(100) NOT NULL,
+    Age INT,
+    Room_Number VARCHAR(20),
+    HIV_Status VARCHAR(50),
+    Mental_Health_History TEXT
+);
 
-
-INSERT INTO category_new(category_name)
-VALUES 
-('Tiểu thuyết'),
-('Khoa học'),
-('Lập trình'),
-('Kinh tế');
-
--- =========================
--- INSERT BOOK
--- =========================
-
-INSERT INTO book_new(book_name, price, pulish_date, category_id)
+INSERT INTO Patients
+(Full_Name, Age, Room_Number, HIV_Status, Mental_Health_History)
 VALUES
-('Doraemon', 25000, '2024-01-10', 1),
-('Clean Code', 150000, '2023-05-12', 3),
-('Atomic Habits', 180000, '2022-08-20', 4),
-('Vũ trụ trong vỏ hạt dẻ', 200000, '2021-11-15', 2);
+('Nguyen Van A', 25, 'A101', 'Negative', 'None'),
+('Tran Thi B', 30, 'B202', 'Positive', 'Depression'),
+('Le Van C', 40, 'C303', 'Negative', 'Anxiety');
 
--- =========================
--- INSERT READER
--- =========================
+-- tạo view cho lễ tân
+CREATE VIEW Reception_Patient_View AS
+SELECT
+    Patient_ID,
+    Full_Name,
+    Age,
+    Room_Number
+FROM Patients
+WHERE Age >= 0
+WITH CHECK OPTION;
 
-INSERT INTO reader_new(reader_name, gender, phone)
-VALUES
-('Nguyen Van A', 1, '0901234567'),
-('Tran Thi B', 0, '0912345678'),
-('Le Van C', 1, '0923456789');library_dblibrary_dblibrary_db
+-- xem dữ liệu qua view
+SELECT * FROM Reception_Patient_View;
 
+-- update hợp lệ
+UPDATE Reception_Patient_View
+SET Age = 35
+WHERE Patient_ID = 1;
 
-SELECT * FROM book;
+-- update sai sẽ bị chặn
+UPDATE Reception_Patient_View
+SET Age = -5
+WHERE Patient_ID = 2;
+
+-- xem dữ liệu gốc
+SELECT * FROM Patients;
